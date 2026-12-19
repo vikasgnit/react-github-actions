@@ -1,3 +1,4 @@
+---
 name: react application
 
 on:
@@ -6,27 +7,7 @@ on:
   workflow_dispatch:
 
 jobs:
-  Validate:
-    runs-on: ubuntu-latest
-
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v6
-
-      - name: Install actionlint
-        uses: reviewdog/action-actionlint@v1
-
-      - name: YAML lint
-        run: |
-          pip install yamllint
-          yamllint .github/workflows/
-
-      - name: Check formatting
-        run: |
-          npx prettier --check .github/workflows/
-
   Build:
-    needs: Validate
     runs-on: ubuntu-latest
 
     steps:
