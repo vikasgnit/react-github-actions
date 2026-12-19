@@ -1,26 +1,46 @@
 name: react application
-on: 
-   push:
-    branches: [master]
-   workflow_dispatch:
-            
-jobs:
-  Build:
-    runs-on: ubuntu-latest
-    steps:
-     
-     - name: checkout code
-       uses: actions/checkout@v6        
-     
-     - name: setup node code
-       uses: actions/setup-node@v6        
-       with:
-        node-version: 24
-        cache: npm
 
-     - name: install dependency
-       run: npm ci 
-    
-     - name: install build
-       run: npm run build  
-    
+on:
+  push:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  Validate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Install actionlint
+        uses: reviewdog/action-actionlint@v1
+
+      - name: YAML lint
+        run: |
+          pip install yamllint
+          yamllint .github/workflows/
+
+      - name: Check formatting
+        run: |
+          npx prettier --check .github/workflows/
+
+  Build:
+    needs: Validate
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v6
+
+      - name: Setup node
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependency
+        run: npm ci
+
+      - name: Build application
+        run: npm run build
