@@ -50,4 +50,4 @@ jobs:
         with:
           name: react build
           path: dist/
-          rentension-day: 2
+          retention-days: 2
