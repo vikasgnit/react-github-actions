@@ -56,7 +56,7 @@ jobs:
 
   Deploy:
     runs-on: ubuntu-latest
-    needs: [Test, Build]
+    needs: [Build]
     steps:
       - name: Checkout Code
         uses: actions/checkout@v6

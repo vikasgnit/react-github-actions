@@ -25,7 +25,7 @@ function App() {
     <div className="store">
       <header>
         <div className="top-bar">
-          <span>vikas@queuebuster.co</span>
+          <span>vikas.cloudops@gmail.com</span>
           <span>+012-345-6789</span>
         </div>
 
