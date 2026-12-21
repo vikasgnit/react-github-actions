@@ -15,5 +15,5 @@ import { defineConfig } from 'vite'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/react-github-actions/',
+  base: '/react-github-actions',
 })
