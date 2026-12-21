@@ -2,24 +2,24 @@ import { useState } from 'react'
 import './App.css'
 
 const products = [
-  { name: 'Classic Smart Watch', price: 99, oldPrice: 129, image: '/images/product-1.jpg', rating: 5 },
-  { name: 'Premium Headphones', price: 149, oldPrice: 189, image: '/images/product-2.jpg', rating: 4 },
-  { name: 'Modern Sports Shoes', price: 79, oldPrice: 99, image: '/images/product-3.jpg', rating: 5 },
-  { name: 'Designer Handbag', price: 119, oldPrice: 159, image: '/images/product-4.jpg', rating: 4 },
+  { name: 'Classic Smart Watch', price: 99, oldPrice: 129, image: 'images/product-1.jpg', rating: 5 },
+  { name: 'Premium Headphones', price: 149, oldPrice: 189, image: 'images/product-2.jpg', rating: 4 },
+  { name: 'Modern Sports Shoes', price: 79, oldPrice: 99, image: 'images/product-3.jpg', rating: 5 },
+  { name: 'Designer Handbag', price: 119, oldPrice: 159, image: 'images/product-4.jpg', rating: 4 },
 ]
 
 const categories = [
-  ['Women Fashion', '/images/category-1.jpg'],
-  ['Men Style', '/images/category-2.jpg'],
-  ['Kids Collection', '/images/category-3.jpg'],
-  ['Electronics', '/images/category-4.jpg'],
+  ['Women Fashion', 'images/category-1.jpg'],
+  ['Men Style', 'images/category-2.jpg'],
+  ['Kids Collection', 'images/category-3.jpg'],
+  ['Electronics', 'images/category-4.jpg'],
 ]
 
 function App() {
   const [cartCount, setCartCount] = useState(0)
   const [wishlistCount, setWishlistCount] = useState(0)
   const [slide, setSlide] = useState(0)
-  const slides = ['/images/slider-1.jpg', '/images/slider-2.jpg', '/images/slider-3.jpg']
+  const slides = ['images/slider-1.jpg', 'images/slider-2.jpg', 'images/slider-3.jpg']
 
   return (
     <div className="store">
@@ -74,13 +74,13 @@ function App() {
             </div>
           </div>
           <div className="hero-promos">
-            <div><img src="/images/category-1.jpg" alt="Women fashion" /><span>Women Fashion</span></div>
-            <div><img src="/images/category-2.jpg" alt="Men fashion" /><span>Men Fashion</span></div>
+            <div><img src="images/category-1.jpg" alt="Women fashion" /><span>Women Fashion</span></div>
+            <div><img src="images/category-2.jpg" alt="Men fashion" /><span>Men Fashion</span></div>
           </div>
         </section>
 
         <section className="brand-strip" aria-label="Trusted brands">
-          {[1,2,3,4,5,6].map(number => <img key={number} src={`/images/brand-${number}.png`} alt={`Brand ${number}`} />)}
+          {[1,2,3,4,5,6].map(number => <img key={number} src={`images/brand-${number}.png`} alt={`Brand ${number}`} />)}
         </section>
 
         <section className="features">
