@@ -41,7 +41,7 @@ function App() {
         </nav>
 
         <div className="bottom-bar">
-          <a className="logo" href="#"><img src="/images/logo.png" alt="E Store" /></a>
+          <a className="logo" href="#"><img src="images/logo.png" alt="E Store" /></a>
           <div className="search">
             <input aria-label="Search products" placeholder="Search products" />
             <button aria-label="Search">&#128269;</button>
