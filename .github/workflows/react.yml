@@ -1,76 +1,90 @@
-name: react pipepline
+
+name: react pipeline
+
 on:
   push:
-     branches: [master]
+    branches: [master]
   pull_request:
-    branches: [master] 
+    branches: [master]
   workflow_dispatch:
 
 jobs:
   Test:
     runs-on: ubuntu-latest
     steps:
-      
-      - name: checkout code
+      - name: Checkout Code
         uses: actions/checkout@v6
 
-      - name: setup nodejs 
+      - name: Setup Nodejs
         uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
-       
-      - name: install dependencies
+
+      - name: Install Dependencies
         run: npm ci
-      
-      - name: check code lint
+
+      - name: Check Code Lint
         run: npm run lint
-  
+
   Build:
     needs: [Test]
     runs-on: ubuntu-latest
-    steps:       
-      - name: checkout code
+    steps:
+      - name: Checkout Code
         uses: actions/checkout@v6
-       
-      - name: setup nodejs 
+
+      - name: Setup Nodejs
         uses: actions/setup-node@v6
         with:
           node-version: 24
           cache: npm
 
-      - name: install dependencies   
-        run: npm ci   
+      - name: Install Dependencies
+        run: npm ci
 
-      - name: check code lint
-        run: npm run lint   
-
-      - name: react app build
+      - name: React App Build
         run: npm run build
-        
+
       - name: Upload Build into Artifact
         uses: actions/upload-artifact@v6
         with:
           name: react-build
           path: dist/
           retention-days: 2
- 
+
   Deploy:
     needs: [Build]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
-    steps:       
-      - name: checkout code
-        uses: actions/checkout@v6
-        
-      - name: download Build into Artifact
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    steps:
+      - name: Download Build Artifact
         uses: actions/download-artifact@v6
         with:
           name: react-build
           path: dist/
-          
+
       - name: Verify Download
         run: ls -lah dist/
 
+      - name: Setup GitHub Pages
+        uses: actions/configure-pages@v5
 
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist/
 
-         
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
