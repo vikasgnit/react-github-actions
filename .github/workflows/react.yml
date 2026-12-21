@@ -13,6 +13,7 @@ jobs:
     steps:
       - name: Checkout Code
         uses: actions/checkout@v6
+        run:  echo "::notice title=Success::Build completed successfully"
 
       - name: Setup Nodejs
         uses: actions/setup-node@v6
@@ -26,8 +27,8 @@ jobs:
       - name: Check Code Quality
         run: npm run lint
 
-      - name: Pipeline Status
-        run: |
-          echo "::notice title=Success::Build completed successfully"
-          echo "::warning title=Warning::Check application configuration"
-          echo "::error title=Failed::Build process failed"       
+      # - name: Pipeline Status
+      #   run: |
+      #     echo "::notice title=Success::Build completed successfully"
+      #     echo "::warning title=Warning::Check application configuration"
+      #     echo "::error title=Failed::Build process failed"       
