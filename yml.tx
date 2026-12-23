@@ -267,3 +267,95 @@ jobs:
       - name: Deploy Failure Notification
         if: failure()
         run: echo "::error title=DEPLOY FAILED::Vercel deployment failed"
+
+
+
+___________________________RUNNING ___________________________RUNNING
+name: CI Workflow
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+jobs:
+  Test:
+    runs-on: ubuntu-latest
+    steps:
+      # GitHub Actions
+      - name: 🔵 Checkout Code
+        uses: actions/checkout@v6
+
+      - name: 🔵 Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      # Custom Commands
+      - name: 🟢 Install Dependencies
+        run: npm ci
+
+      - name: 🟢 Check Code Quality
+        run: npm run lint
+
+  Build:
+    needs: Test
+    runs-on: ubuntu-latest
+    steps:
+      # GitHub Actions
+      - name: 🔵 Checkout Code
+        uses: actions/checkout@v6
+
+      - name: 🔵 Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      # Custom Commands
+      - name: 🟢 Install Dependencies
+        run: npm ci
+
+      - name: 🟢 React Build
+        run: npm run build
+
+      - name: 🟢 Check Build Folder
+        run: |
+          if [ ! -d "dist" ] || [ -z "$(ls -A dist)" ]; then
+            echo "ERROR: dist missing or empty"
+            exit 1
+          fi
+          echo "SUCCESS: Build folder is valid"
+          ls -lah dist/
+
+      # GitHub Actions
+      - name: 🔵 Upload Build Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: react-build
+          path: dist/
+          retention-days: 2
+
+  Deploy:
+    needs: Build
+    runs-on: ubuntu-latest
+    steps:
+      # GitHub Actions
+      - name: 🔵 Download Build Artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: react-build
+          path: dist/
+
+      # Custom Commands
+      - name: 🟢 Validate Downloaded Artifact
+        run: |
+          if [ ! -d "dist" ] || [ -z "$(ls -A dist)" ]; then
+            echo "ERROR: Artifact missing or empty"
+            exit 1
+          fi
+          echo "SUCCESS: Artifact downloaded successfully"
+          ls -lah dist/
