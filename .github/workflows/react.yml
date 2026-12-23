@@ -1,6 +1,8 @@
+```yaml
 name: ci workflow
+
 on:
-  push: 
+  push:
     branches: [master]
   pull_request:
     branches: [master]
@@ -10,87 +12,75 @@ jobs:
   Test:
     runs-on: ubuntu-latest
     steps:
-     - name: checkout code 
-       uses: actions/checkout@v6
-    
-     - name: install nodejs
-       uses: actions/setup-node@v6
-       with:
-        node-version: 24
-        cache: npm
+      - name: Checkout code
+        uses: actions/checkout@v6
 
-     - name: install dependencies
-       run: npm ci 
+      - name: Install Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
 
-     - name: check code link
-       run: npm run lint
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Check code quality
+        run: npm run lint
 
   Build:
     needs: Test
     runs-on: ubuntu-latest
     steps:
-      - name: checkout code 
+      - name: Checkout code
         uses: actions/checkout@v6
-    
-      - name: install nodejs
+
+      - name: Install Node.js
         uses: actions/setup-node@v6
         with:
-        node-version: 24
-        cache: npm
+          node-version: 24
+          cache: npm
 
-      - name: install dependencies
-        run: npm ci 
+      - name: Install dependencies
+        run: npm ci
 
-      - name: check code link
+      - name: Check code quality
         run: npm run lint
-      
-      - name: react build
+
+      - name: React build
         run: npm run build
 
       - name: Check build folder
         run: |
-          if [ ! -d "dist" ]; then
-            echo "ERROR: dist folder does not exist"
+          if [ ! -d "dist" ] || [ -z "$(ls -A dist)" ]; then
+            echo "ERROR: dist missing or empty"
             exit 1
           fi
+          echo "SUCCESS: Build folder is valid"
+          ls -lah dist/
 
-          if [ -z "$(ls -A dist)" ]; then
-            echo "ERROR: dist folder is empty"
-            exit 1
-          fi
-
-          echo "SUCCESS: dist folder exists and is not empty"
-          ls -lah dist
-   
-      - name: upload build artifact 
-        uses: actions/upload-artifact@v6
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
         with:
           name: react-build
           path: dist/
           retention-days: 2
-     
-          
+
   Deploy:
     needs: Build
-    runs-on: ubuntu-latest        
-    
+    runs-on: ubuntu-latest
     steps:
-    - name: build download from artifact
-      uses: actions/download-artifact@v6
-      with:
-        name: react-build
-        path: dist/
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: react-build
+          path: dist/
 
-    - name: Validate downloaded artifact
-      run: |
-        if [ ! -d "dist" ]; then
-          echo "ERROR: dist folder not found"
-          exit 1
-        fi
-
-        if [ -z "$(ls -A dist)" ]; then
-          echo "ERROR: dist folder is empty"
-          exit 1
-        fi
-        echo "SUCCESS: Artifact downloaded successfully"
-        ls -lah dist/     
+      - name: Validate downloaded artifact
+        run: |
+          if [ ! -d "dist" ] || [ -z "$(ls -A dist)" ]; then
+            echo "ERROR: Artifact missing or empty"
+            exit 1
+          fi
+          echo "SUCCESS: Artifact downloaded successfully"
+          ls -lah dist/
+```
