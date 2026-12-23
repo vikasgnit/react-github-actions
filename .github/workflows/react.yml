@@ -1,8 +1,6 @@
-
-name: react pipeline
-
+name: ci workflow
 on:
-  push:
+  push: 
     branches: [master]
   pull_request:
     branches: [master]
@@ -12,79 +10,87 @@ jobs:
   Test:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v6
+     - name: checkout code 
+       uses: actions/checkout@v6
+    
+     - name: install nodejs
+       uses: actions/setup-node@v6
+       with:
+        node-version: 24
+        cache: npm
 
-      - name: Setup Nodejs
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          cache: npm
+     - name: install dependencies
+       run: npm ci 
 
-      - name: Install Dependencies
-        run: npm ci
-
-      - name: Check Code Lint
-        run: npm run lint
+     - name: check code link
+       run: npm run lint
 
   Build:
-    needs: [Test]
+    needs: Test
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Code
+      - name: checkout code 
         uses: actions/checkout@v6
-
-      - name: Setup Nodejs
+    
+      - name: install nodejs
         uses: actions/setup-node@v6
         with:
-          node-version: 24
-          cache: npm
+        node-version: 24
+        cache: npm
 
-      - name: Install Dependencies
-        run: npm ci
+      - name: install dependencies
+        run: npm ci 
 
-      - name: React App Build
+      - name: check code link
+        run: npm run lint
+      
+      - name: react build
         run: npm run build
 
-      - name: Upload Build into Artifact
+      - name: Check build folder
+        run: |
+          if [ ! -d "dist" ]; then
+            echo "ERROR: dist folder does not exist"
+            exit 1
+          fi
+
+          if [ -z "$(ls -A dist)" ]; then
+            echo "ERROR: dist folder is empty"
+            exit 1
+          fi
+
+          echo "SUCCESS: dist folder exists and is not empty"
+          ls -lah dist
+   
+      - name: upload build artifact 
         uses: actions/upload-artifact@v6
         with:
           name: react-build
           path: dist/
           retention-days: 2
-
+     
+          
   Deploy:
-    needs: [Build]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-    runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
+    needs: Build
+    runs-on: ubuntu-latest        
+    
     steps:
-      - name: Download Build Artifact
-        uses: actions/download-artifact@v6
-        with:
-          name: react-build
-          path: dist/
+    - name: build download from artifact
+      uses: actions/download-artifact@v6
+      with:
+        name: react-build
+        path: dist/
 
-      - name: Verify Download
-        run: ls -lah dist/
+    - name: Validate downloaded artifact
+      run: |
+        if [ ! -d "dist" ]; then
+          echo "ERROR: dist folder not found"
+          exit 1
+        fi
 
-      - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
-
-      - name: Upload Pages Artifact
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist/
-
-      - name: Deploy to GitHub Pages
-        id: deployment
-        uses: actions/deploy-pages@v4
+        if [ -z "$(ls -A dist)" ]; then
+          echo "ERROR: dist folder is empty"
+          exit 1
+        fi
+        echo "SUCCESS: Artifact downloaded successfully"
+        ls -lah dist/     
