@@ -50,7 +50,7 @@ jobs:
     #    run: npm ci
 
      - name: react project setup 
-      uses: ./.github/actions/react-setup 
+       uses: ./.github/actions/react-setup 
 
      - name: configure github page
        uses: actions/configure-pages@v6
