@@ -26,6 +26,9 @@ jobs:
     #  - name: install dependencies
     #    run: npm ci
 
+     - name: checkout code
+       uses: actions/checkout@v6
+
      - name: react project setup 
        uses: ./.github/actions/react-setup 
 
@@ -49,6 +52,9 @@ jobs:
     #  - name: install dependencies
     #    run: npm ci
 
+     - name: checkout code
+       uses: actions/checkout@v6
+       
      - name: react project setup 
        uses: ./.github/actions/react-setup 
 
