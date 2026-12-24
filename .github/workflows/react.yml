@@ -6,69 +6,72 @@ on:
     branches: [master]
   workflow_dispatch:
 
+permissions:
+  contents: read    
+    
 jobs:
- Test:
-  runs-on: ubuntu-latest
-  
-  steps:
-   - name: code checkout 
-     uses: actions/checkout@v6
+  Test:
+    runs-on: ubuntu-latest
+    
+    steps:
+     - name: checkout code
+       uses: actions/checkout@v6
+     
+     - name: setup node
+       uses: actions/setup-node@v6
+       with:
+        node-version: 24
+        cache: npm
 
-   - name: setup node
-     uses: actions/setup-node@v6
-     with:
-      node-version: 24
-      cache: npm
+     - name: install dependencies
+       run: npm ci
+
+     - name: check code quality
+       run : npm run lint
+       
+  Build:
+    needs: Test
+    runs-on: ubuntu-latest
+    
+    steps:
+     - name: checkout code
+       uses: actions/checkout@v6
+
+     - name: configure github page
+       uses: actions/configure-pages@v6
+
+     - name: setup node
+       uses: actions/setup-node@v6
+       with:
+        node-version: 24
+        cache: npm
+     
+     - name: install dependencies
+       run: npm ci
+
+     - name: react build
+       run: npm run build
+
+     - name: upload artifact on github pages
+       uses: actions/upload-pages-artifact@v6
+       with:
+        path: dist/  
+          
+  Deploy:
+    needs: Build
+    runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      pages: write
+      id-token: write 
+
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
    
-   - name: install dependencies
-     run:  npm ci
-
-   - name: check code quality
-     run: npm run lint
- 
- Build:
-  needs: [Test]
-  runs-on: ubuntu-latest
-
-  steps:
-   - name: checkout code 
-     uses: actions/checkout@v6
-   
-   - name: setup node
-     uses: actions/setup-node@v6
-     with:
-      node-version: 24
-      cache: npm
-      
-   - name: install dependencies
-     run:  npm ci
-
-   - name: react build
-     run: npm run build
-     
-   - name: uplaod build into artiface
-     uses: actions/upload-artifact@v6
-     with:
-      name: react-build
-      path: dist/
-      retention-days: 2 
-
- deploy:
-  needs: Build
-  runs-on: ubuntu-latest
-  
-  steps:
-   - name: download build from artifact   
-     uses: actions/download-artifact@v6
-     with:
-      name: react-build
-      path: dist/
-
-   - name: deploy application
-     run: echo "successfully app deploy"      
-
-
-
-     
-
-     
+    steps:  
+     - name: deploy application 
+       id: deployment
+       uses: actions/deployment-pages@v6
+       
