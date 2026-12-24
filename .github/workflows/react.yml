@@ -14,17 +14,20 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-     - name: checkout code
-       uses: actions/checkout@v6
+    #  - name: checkout code
+    #    uses: actions/checkout@v6
      
-     - name: setup node
-       uses: actions/setup-node@v6
-       with:
-        node-version: 24
-        cache: npm
+    #  - name: setup node
+    #    uses: actions/setup-node@v6
+    #    with:
+    #     node-version: 24
+    #     cache: npm
 
-     - name: install dependencies
-       run: npm ci
+    #  - name: install dependencies
+    #    run: npm ci
+
+     - name: react project setup 
+       uses: ./.github/actions/react-setup 
 
      - name: check code quality
        run : npm run lint
@@ -34,20 +37,23 @@ jobs:
     runs-on: ubuntu-latest
     
     steps:
-     - name: checkout code
-       uses: actions/checkout@v6
+    #  - name: checkout code
+    #    uses: actions/checkout@v6
+ 
+    #  - name: setup node
+    #    uses: actions/setup-node@v6
+    #    with:
+    #     node-version: 24
+    #     cache: npm
+     
+    #  - name: install dependencies
+    #    run: npm ci
+
+     - name: react project setup 
+       uses: ./.git
 
      - name: configure github page
        uses: actions/configure-pages@v6
-
-     - name: setup node
-       uses: actions/setup-node@v6
-       with:
-        node-version: 24
-        cache: npm
-     
-     - name: install dependencies
-       run: npm ci
 
      - name: react build
        run: npm run build
