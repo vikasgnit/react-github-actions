@@ -53,7 +53,7 @@ jobs:
        run: npm run build
 
      - name: upload artifact on github pages
-       uses: actions/upload-pages-artifact@v6
+       uses: actions/upload-pages-artifact@v4
        with:
         path: dist/  
           
@@ -73,5 +73,5 @@ jobs:
     steps:  
      - name: deploy application 
        id: deployment
-       uses: actions/deployment-pages@v6
+       uses: actions/deployment-pages@v4
        
