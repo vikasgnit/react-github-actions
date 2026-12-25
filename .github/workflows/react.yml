@@ -72,6 +72,7 @@ jobs:
 
   Deploy:
     needs: Build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     
     permissions:
