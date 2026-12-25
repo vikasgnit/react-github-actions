@@ -28,6 +28,11 @@ jobs:
         
       - name: check code quality
         run: npm run lint
+
+      - name: SonarQube Analysis
+        uses: SonarSource/sonarqube-scan-action@v6
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
         
   Build:
       needs: [Test]
