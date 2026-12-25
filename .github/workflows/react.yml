@@ -1,10 +1,9 @@
 name: react application cicd
 on:
-  push:
-    branches: [master]
   pull_request:
-    branches: [master]
-  workflow_dispatch:
+    types: [opened, synchronize, reopened, ready_for_review]
+    branches:
+      - dev
 
 permissions:
   contents: read
