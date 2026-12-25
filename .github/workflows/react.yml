@@ -87,6 +87,6 @@ jobs:
     steps:
       - name: react application deploy   
         id: deployment
-        uses: actions/deploy-pates@v4
+        uses: actions/deploy-pages@v4
 
      
