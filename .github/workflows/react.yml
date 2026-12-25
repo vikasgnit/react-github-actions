@@ -63,13 +63,11 @@ jobs:
         - name: configure github pages
           uses: actions/configure-pages@v6
           
-          
-        - name: github page upload artifact
+        - name: GitHub Pages Upload Artifact
           uses: actions/upload-pages-artifact@v4
           with:
-            name: react-build
-            path: dist/
-
+              path: dist/
+          
   Deploy:
     needs: Build
     if: github.event_name != 'pull_request' && github.ref == 'refs/heads/master'
