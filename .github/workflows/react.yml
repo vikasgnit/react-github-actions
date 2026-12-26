@@ -48,6 +48,7 @@ jobs:
  
 
   codeant-scan:
+      needs: Test
       name: CodeAnt Security Scan
       runs-on: ubuntu-latest
       steps:
