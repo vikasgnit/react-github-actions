@@ -115,7 +115,7 @@ jobs:
       - name: Check Application Health
         run: |
           for i in {1..30}; do
-            if curl --fail http://127.0.0.1:4173/react-github-actions/; then
+            if curl --fail http://127.0.0.1:5173/react-github-actions/; then
               echo "Application is ready"
               exit 0
             fi
@@ -129,7 +129,7 @@ jobs:
       - name: OWASP ZAP Baseline Scan
         uses: zaproxy/action-baseline@v0.15.0
         with:
-          target: 'http://host.docker.internal:4173/react-github-actions/'
+          target: 'http://host.docker.internal:5173/react-github-actions/'
           fail_action: false
           allow_issue_writing: false
           artifact_name: zap-scan-report
