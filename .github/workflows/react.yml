@@ -72,7 +72,7 @@ jobs:
             access_token: ${{ secrets.ACCESS_TOKEN_GITHUB }}
   # JOB 2: Build
   Build:
-    needs: [Test,Gitleaks]
+    needs: [Test]
     runs-on: ubuntu-latest
 
     steps:
@@ -91,12 +91,3 @@ jobs:
       - name: Build React Application
         run: npm run build
 
-      - name: Configure GitHub Pages
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        uses: actions/configure-pages@v6
-
-      - name: Upload GitHub Pages Artifact
-        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-        uses: actions/upload-pages-artifact@v4
-        with:
-          path: dist/
