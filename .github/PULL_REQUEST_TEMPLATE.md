@@ -80,5 +80,4 @@ Select the applicable type:
 - [ ] Documentation updated (if required)
 
 **Related Issue:** Closes #
-
 **Reviewer:** @
