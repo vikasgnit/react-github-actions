@@ -19,44 +19,27 @@ jobs:
   Test:
     runs-on: ubuntu-latest
 
+  analyze:
+    name: CodeQL Analysis
+    runs-on: ubuntu-latest
+
+    permissions:
+      security-events: write
+      contents: read
+      actions: read
+
     steps:
-      - name: Checkout Code
+      - name: Checkout code
         uses: actions/checkout@v6
+
+      - name: Initialize CodeQL
+        uses: github/codeql-action/init@v4
         with:
-          fetch-depth: 0
+          languages: javascript-typescript
+          build-mode: none
 
-      - name: Setup Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
-          cache: npm
-
-      - name: Install Dependencies
-        run: npm ci
-
-      # - name: Run ESLint
-      #   run: npm run lint
-
-      - name: SonarQube Analysis
-        uses: SonarSource/sonarqube-scan-action@fd88b7d7ccbaefd23d8f36f73b59db7a3d246602
-        env:
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-  
-
- 
-
-  codeant-scan:
-      needs: Test
-      name: CodeAnt Security Scan
-      runs-on: ubuntu-latest
-      steps:
-        - name: Checkout code
-          uses: actions/checkout@v6
-
-        - name: CodeAnt Scan
-          uses: CodeAnt-AI/codeant-ci-scan-action@v0.0.6
-          with:
-            access_token: ${{ secrets.CODEANT_TOKEN}}
+      - name: Perform CodeQL Analysis
+        uses: github/codeql-action/analyze@v4
 
   # JOB 2: Build
   Build:
