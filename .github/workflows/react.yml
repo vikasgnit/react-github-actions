@@ -19,7 +19,24 @@ jobs:
   Test:
     runs-on: ubuntu-latest
 
-  analyze:
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install Dependencies
+        run: npm ci
+
+
+   analyze:
+    needs: Test
     name: CodeQL Analysis
     runs-on: ubuntu-latest
 
@@ -40,7 +57,8 @@ jobs:
 
       - name: Perform CodeQL Analysis
         uses: github/codeql-action/analyze@v4
-
+        
+        
   # JOB 2: Build
   Build:
     needs: [Test]
