@@ -16,7 +16,6 @@ permissions:
   security-events: write
 
 jobs:
-
   # JOB 1: Test + SonarQube Analysis
   Test:
     runs-on: ubuntu-latest
