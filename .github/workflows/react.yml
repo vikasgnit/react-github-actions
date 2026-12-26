@@ -61,7 +61,7 @@ jobs:
         
   # JOB 2: Build
   Build:
-    needs: [Test]
+    needs: [Test,analyze]
     runs-on: ubuntu-latest
 
     steps:
