@@ -73,25 +73,3 @@ jobs:
         uses: actions/upload-pages-artifact@v4
         with:
           path: dist/
-
-  # JOB 3: Deploy
-  Deploy:
-    needs: Build
-
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
-
-    runs-on: ubuntu-latest
-
-    permissions:
-      contents: read
-      pages: write
-      id-token: write
-
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
-
-    steps:
-      - name: Deploy React Application
-        id: deployment
-        uses: actions/deploy-pages@v4
