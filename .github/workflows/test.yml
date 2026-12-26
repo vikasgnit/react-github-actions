@@ -1,1 +1,53 @@
 
+name: React Application CI/CD
+on:
+  workflow_dispatch:
+    
+env:
+  NODE_VERSION: 24
+  PROJECT_NAME: react-github-actions
+  BUILD_DIR: dist
+
+jobs:
+  Test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Run ESLint
+        run: npm run lint
+
+  Build:
+    needs: Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version: ${{ env.NODE_VERSION }}
+
+      - name: Install Dependencies
+        run: npm ci
+
+      - name: Build Application
+        run: npm run build
+
+      - name: Check Build Directory
+        run: |
+          echo "Project: $PROJECT_NAME"
+          echo "Build Directory: $BUILD_DIR"
+          ls -la "$BUILD_DIR"
