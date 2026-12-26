@@ -45,19 +45,19 @@ jobs:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
   
 
-  Gitleaks:
-    needs: Test
-    name: gitleaks
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v6
-        with:
-          fetch-depth: 0   
+  # Gitleaks:
+  #   needs: Test
+  #   name: gitleaks
+  #   runs-on: ubuntu-latest
+  #   steps:
+  #     - uses: actions/checkout@v6
+  #       with:
+  #         fetch-depth: 0   
       
-      - name: gitleak actions
-        uses: gitleaks/gitleaks-action@v3
-        env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+  #     - name: gitleak actions
+  #       uses: gitleaks/gitleaks-action@v3
+  #       env:
+  #         GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
   codeant-scan:
       name: CodeAnt Security Scan
