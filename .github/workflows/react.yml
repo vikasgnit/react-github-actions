@@ -44,7 +44,7 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
   
-  Security-scan:
+  Gitleaks:
     needs: Test
     name: gitleaks
     runs-on: ubuntu-latest
@@ -57,7 +57,7 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   # JOB 2: Build
   Build:
-    needs: Test
+    needs: [Test,Gitleaks]
     runs-on: ubuntu-latest
 
     steps:
