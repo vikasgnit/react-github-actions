@@ -1,3 +1,4 @@
+
 name: React Enterprise DevSecOps CI/CD
 
 on:
@@ -10,14 +11,14 @@ on:
 
   workflow_dispatch:
 
-# Default permissions for all jobs
+# Default permissions
 permissions:
   contents: read
 
 jobs:
 
   # ==========================================
-  # JOB 1: CODE QUALITY - ESLint + SonarQube
+  # JOB 1: CODE QUALITY
   # ==========================================
   Test:
     name: Code Quality - ESLint + SonarQube
@@ -46,11 +47,12 @@ jobs:
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
 
+
   # ==========================================
-  # JOB 2: CODEQL SECURITY ANALYSIS (SAST)
+  # JOB 2: CODEQL SAST
   # ==========================================
   analyze:
-    name: CodeQL Analysis
+    name: CodeQL Security Analysis
     needs: Test
     runs-on: ubuntu-latest
 
@@ -92,11 +94,30 @@ jobs:
 
 
   # ==========================================
-  # JOB 4: BUILD REACT APPLICATION
+  # JOB 4: SEMGREP SAST SCAN
+  # ==========================================
+  semgrep:
+    name: Semgrep Security Scan
+    needs: Test
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Code
+        uses: actions/checkout@v6
+
+      - name: Install Semgrep
+        run: pip install semgrep
+
+      - name: Run Semgrep Scan
+        run: semgrep scan --config auto .
+
+
+  # ==========================================
+  # JOB 5: REACT PRODUCTION BUILD
   # ==========================================
   Build:
     name: React Production Build
-    needs: [Test, analyze, codeant-scan]
+    needs: [Test, analyze, codeant-scan, semgrep]
     runs-on: ubuntu-latest
 
     steps:
@@ -121,7 +142,6 @@ jobs:
           test -n "$(ls -A dist)"
           echo "React production build generated successfully"
 
-      # Upload the SAME dist artifact for ZAP and deployment
       - name: Upload React Build Artifact
         uses: actions/upload-artifact@v4
         with:
@@ -132,7 +152,7 @@ jobs:
 
 
   # ==========================================
-  # JOB 5: OWASP ZAP DAST SCAN
+  # JOB 6: OWASP ZAP DAST
   # ==========================================
   zap-scan:
     name: OWASP ZAP DAST Scan
@@ -153,7 +173,6 @@ jobs:
       - name: Install Dependencies
         run: npm ci
 
-      # Download the existing build. Do not build again.
       - name: Download React Build Artifact
         uses: actions/download-artifact@v4
         with:
@@ -192,7 +211,7 @@ jobs:
 
 
   # ==========================================
-  # JOB 6: DEPLOY TO GITHUB PAGES
+  # JOB 7: DEPLOY TO GITHUB PAGES
   # ==========================================
   Deploy:
     name: Deploy React Application
